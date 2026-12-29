@@ -1,5 +1,10 @@
 # CA Morphology – Game of Life as a Morphological Operator
 
+**Prepared by:** Fatima Ibrahim Elyassir (ID: 3166287)  
+**Instructor:** Ms. Nada Salaheddin Elgheriyani
+
+[Read the full report](CA_Morphology_Report_Final.pdf)
+
 ## Project Overview
 
 This project demonstrates how Cellular Automata (CA) can be used to model and simulate morphological operations in digital image processing.
@@ -57,6 +62,14 @@ Opening is performed by applying erosion followed by dilation.
 
 It helps remove small noise and thin connections while preserving most of the main object shapes.
 
+### Transition Rules (3×3 square)
+
+| Operation | Rule (Birth/Survival) |
+|---|---|
+| Erosion | B/S8 |
+| Dilation | B12345678/S012345678 |
+| Opening | Erosion, then dilation |
+
 ## Cellular Automata – Conway's Game of Life
 
 The project also implements Conway's Game of Life using the following rules:
@@ -108,6 +121,28 @@ The comparison metrics are:
 
 These results indicate an exact match between the implemented opening operation and the SciPy reference in the tested cases.
 
+![Morphology results and Conway generations](outputs/results.png)
+
+### Effect of Shape and Iterations (white pixels after opening)
+
+| Iterations | Square | Cross |
+|---:|---:|---:|
+| 1 | 1060 | 1059 |
+| 2 | 1060 | 1043 |
+| 3 | 1060 | 1019 |
+
+### Game of Life: Live Cells at Generation 30
+
+| Initial Density | Live Cells (mean of 20 runs, 95% CI) |
+|---:|---|
+| 0.1 | 4.3% ± 0.7 |
+| 0.3 | 14.2% ± 0.9 |
+| 0.5 | 13.4% ± 1.0 |
+
+![Live cells over generations](outputs/population.png)
+
+![Conway simulation](outputs/life.gif)
+
 ## Verification and Validation
 
 Several tests were performed to check the correctness of the model:
@@ -131,7 +166,8 @@ CA-Morphology/
 │
 ├── ca_project.py
 ├── report_data.py
-├── CA_Morphology_Report.pdf
+├── CA_Morphology_Report_Final.pdf
+├── README.md
 │
 └── outputs/
     ├── input.png
@@ -146,6 +182,9 @@ CA-Morphology/
     ├── results.png
     ├── population.png
     ├── life.gif
+    ├── model.png
+    ├── bars.png
+    ├── sens.png
     └── stats.json
 ```
 
@@ -180,6 +219,12 @@ python ca_project.py --image photo.png --no-show
 ```
 
 The program automatically creates an `outputs` folder containing the processed images, simulation results, graphs, statistics, and animation.
+
+To create the extra report figures and checks, run this after `ca_project.py`:
+
+```bash
+python report_data.py
+```
 
 ## Limitations
 
